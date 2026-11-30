@@ -45,3 +45,25 @@ This project currently generates demo short codes on the frontend. It does not y
 LinkSnip Project
 
 **Built with ❤️ using HTML, CSS and JavaScript.**
+## 🌐 Live Website
+
+**Live Project:** [LinkSnip – Open Website](http://durga-linksnip-2026-11-30.s3-website.ap-south-1.amazonaws.com/)
+
+## 🏗️ Planned Architecture
+
+The planned serverless architecture for LinkSnip is:
+
+1. **Frontend:** User enters a long URL on the LinkSnip website.
+2. **API Gateway:** Receives the URL from the frontend.
+3. **AWS Lambda:** Generates a unique short code.
+4. **Amazon DynamoDB:** Stores the original URL and its short code.
+
+**Architecture Flow:**
+
+`User → LinkSnip Website → API Gateway → AWS Lambda → DynamoDB`
+
+*Note: This is the planned architecture for future development. The current Week 1 project is a frontend demo and does not yet include the backend.*
+
+## 📸 Project Screenshot
+
+The LinkSnip website screenshot is included in this repository.
