@@ -66,4 +66,5 @@ The planned serverless architecture for LinkSnip is:
 
 ## 📸 Project Screenshot
 
-The LinkSnip website screenshot is included in this repository.
+
+![LinkSnip Website Screenshot](durga-linksnip-2026-11-30.s3-website.ap-south-1.amazonaws.com_.png)
