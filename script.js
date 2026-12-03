@@ -1,9 +1,9 @@
 
-function shortenURL() {
-    const longUrl = document.getElementById("longUrl").value;
+async function shortenURL() {
+    const longUrl = document.getElementById("longUrl").value.trim();
     const result = document.getElementById("result");
 
-    if (longUrl.trim() === "") {
+    if (!longUrl) {
         result.innerText = "Please enter a URL first!";
         return;
     }
@@ -15,12 +15,31 @@ function shortenURL() {
             throw new Error("Invalid URL");
         }
 
-        const shortCode = Math.random().toString(36).substring(2, 8);
+        result.innerText = "Generating short link...";
 
-        result.innerHTML =
-            "Your demo short code: " + shortCode;
+        const response = await fetch(
+            "https://ufxkq66v92.execute-api.ap-south-1.amazonaws.com/shorten",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ url: longUrl })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Something went wrong");
+        }
+
+        const shortLink =
+            "https://ufxkq66v92.execute-api.ap-south-1.amazonaws.com/" + data.code;
+
+        result.innerHTML = `Your short link: <a href="${shortLink}" target="_blank">${shortLink}</a>`;
 
     } catch (error) {
-        result.innerText = "Please enter a valid URL!";
+        result.innerText = "Error: " + error.message;
     }
 }
