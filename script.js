@@ -9,11 +9,7 @@ async function shortenURL() {
     }
 
     try {
-        const url = new URL(longUrl);
-
-        if (url.protocol !== "http:" && url.protocol !== "https:") {
-            throw new Error("Invalid URL");
-        }
+        new URL(longUrl);
 
         result.innerText = "Generating short link...";
 
